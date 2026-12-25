@@ -26,7 +26,7 @@ A token stops working when it is revoked, when it expires, or when its creator
 stops being an Admin of the organization.
 
 <Callout type="error" title="Server-only">
-A token can read and change every contact, campaign and conversation of the
+A token can read and change every contact and read every conversation of the
 organization and send messages billed to it. Keep it in your server's secret
 store. Never put it in a browser, a mobile app or a public repository.
 </Callout>
@@ -44,7 +44,7 @@ store. Never put it in a browser, a mobile app or a public repository.
 | 401 | `unauthenticated` | No token, or the token is wrong, revoked or expired. |
 | 401 | `account_inactive` | The token's user is suspended. |
 | 402 | `subscription_required` | The organization has no active plan. `GET /me` and `GET /subscription` still work. |
-| 403 | `forbidden` | The token lacks the `api` ability. Tokens from before the current token format must be reissued. |
+| 403 | `forbidden` | The token lacks the `api` ability. |
 | 403 | `organization_required` | The token's organization is gone or the user left it. |
 
 ```json title="401 Unauthorized"

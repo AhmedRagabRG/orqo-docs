@@ -72,12 +72,6 @@
       "retryable": false
     },
     {
-      "code": "capability_required",
-      "status": 403,
-      "meaning": "The user lacks the permission for this action. details.capability names it.",
-      "retryable": false
-    },
-    {
       "code": "not_found",
       "status": 404,
       "meaning": "No such resource in your organization, or no such path.",
@@ -104,7 +98,7 @@
     {
       "code": "invalid_state",
       "status": 409,
-      "meaning": "The resource's status does not allow the action. details.status is the current one.",
+      "meaning": "POST /messages: the message sent with this Idempotency-Key was cancelled. Use a new key to send it.",
       "retryable": false
     },
     {
@@ -129,12 +123,6 @@
       "code": "validation_failed",
       "status": 422,
       "meaning": "A field or query parameter is invalid. error.fields lists messages per field.",
-      "retryable": false
-    },
-    {
-      "code": "launch_rejected",
-      "status": 422,
-      "meaning": "The campaign cannot be launched yet; message says why.",
       "retryable": false
     },
     {

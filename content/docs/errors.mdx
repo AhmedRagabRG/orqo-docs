@@ -58,17 +58,15 @@ New codes are added as features ship, so always keep a `default` branch.
 | 402 | `plan_limit_reached` | A plan limit is used up. `details`: `key`, `limit`, `current`. | No |
 | 402 | `organization_suspended_for_plan`, `channel_suspended_for_plan` | The organization or the channel is over its plan. | No |
 | 403 | `forbidden` | The token may not do this. | No |
-| 403 | `capability_required` | The token's user lacks the permission for this action (for example managing campaigns). `details.capability` names it. | No |
 | 403 | `organization_required` | The token's organization is no longer available. | No |
 | 404 | `not_found` | No such resource in your organization, or no such path. | No |
 | 404 | `contact_not_found`, `whatsapp_channel_not_found` | `contact_id` / `channel_account_id` of a message is not yours. | No |
 | 405 | `method_not_allowed` | Wrong HTTP method for the path. | No |
-| 409 | `invalid_state` | The resource's status does not allow the action. `details.status` is the current one. | No |
+| 409 | `invalid_state` | The message sent with this `Idempotency-Key` was cancelled. Use a new key to send it. | No |
 | 409 | `contact_already_exists` | `PATCH /contacts/{id}`: the new phone number belongs to a deleted contact (a live contact with it is a `422`). | No |
 | 409 | `idempotency_key_reused` | The key was used with a different body. | No |
 | 409 | `idempotency_in_progress` | The first request with this key is still running. | Yes, shortly |
 | 422 | `validation_failed` | A field or query parameter is invalid. See `fields`. | No |
-| 422 | `launch_rejected` | The campaign cannot be launched yet (WhatsApp not ready, no recipients…). | After fixing |
 | 422 | `whatsapp_window_closed` | The 24-hour service window is closed: send an approved template. | No |
 | 422 | `whatsapp_template_not_approved` | The template is not approved for this number and language. | No |
 | 422 | `whatsapp_channel_unavailable` | No active WhatsApp number to send from. | After fixing |
@@ -99,9 +97,8 @@ instead of being sent again. A message WhatsApp later reports as undelivered is
 also failed: the customer did not receive it, so a same-key retry sends it again.
 
 `whatsapp_delivery_unknown` means the outcome is not known: the request may have
-reached WhatsApp. This includes every `5xx` answer from WhatsApp, which used to
-be reported as `whatsapp_provider_error`. The message is stored as `unknown`
-and is never re-sent automatically: retrying with the same Idempotency-Key
+reached WhatsApp. This includes every `5xx` answer from WhatsApp. The message is
+stored as `unknown` and is never re-sent automatically: retrying with the same Idempotency-Key
 answers the same `502` again. Check the conversation (or
 `GET /v1/messages/{id}`) before sending a new message, which needs a new key.
 </Callout>

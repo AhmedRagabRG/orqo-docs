@@ -18,9 +18,9 @@ much is left:
 ```
 
 When you get a `429`, wait `Retry-After` seconds before the next request.
-For bulk work (importing thousands of contacts, messaging a list) prefer a
-[campaign](/docs/api) or spread requests out instead of bursting.
+For bulk work (importing thousands of contacts, messaging a list) spread
+requests out instead of bursting.
 
-Plan limits (contacts, campaigns per month, WhatsApp messages per month) are
+Plan limits (contacts, WhatsApp messages per month) are
 separate from rate limits and answer `402 plan_limit_reached`; see
 [Errors](/docs/errors).

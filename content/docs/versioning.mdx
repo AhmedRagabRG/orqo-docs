@@ -1,6 +1,6 @@
 ---
-title: Versioning and changelog
-description: How the v1 API changes, and what changed.
+title: Versioning
+description: How the v1 API changes, and what your integration must tolerate.
 ---
 
 The version is part of the path: `/api/v1`. Within v1 we only make
@@ -13,37 +13,3 @@ The version is part of the path: `/api/v1`. Within v1 we only make
 
 Anything else (removing or renaming a field, changing a type or a status
 code) ships as a new version, announced here at least 90 days ahead.
-
-## Changelog
-
-### 2026-11 — Outgoing webhooks
-
-- New: ORQO sends signed event notifications (contacts, conversations,
-  messages, pipeline) to one webhook URL per organization. See
-  [Webhooks](/docs/webhooks).
-- Removed: the automation **Webhook Received** trigger and its
-  `/webhooks/automation/{trigger_token}` URLs.
-
-### 2026-10 — v1 cleanup
-
-The API moved to the conventions on these pages. If you integrated before:
-
-| Before | Now |
-| --- | --- |
-| Errors as `{"error": "…"}`, `{"message": "…", "code": "…"}` or `{"message", "errors"}` | Always `{"error": {"code", "message", "fields"?, "details"?}}` |
-| `POST /messages/send` → `200` with `idempotent_replay` | `POST /messages` → `201`, result in `data`, replays flagged by the `Idempotent-Replayed` header |
-| `GET /usage` | `GET /subscription/usage` |
-| `GET /analytics/campaign/{id}/funnel` | `GET /analytics/campaigns/{id}/funnel` |
-| Page-number pagination with `links` on campaigns, segments, recipients, notifications and conversation messages | Cursor pagination with `meta` on every list, `?limit=` up to 100 |
-| `DELETE /contacts/{id}` → `200 {"ok": true}` | `204 No Content` |
-| `POST /campaigns/{id}/launch` → `200 {"ok", "status"}` | `202` with the campaign in `data` |
-| `POST /campaigns/{id}/pause`, `PATCH /me` → `{"ok": true}` | The updated resource in `data` |
-| Editing or pausing a campaign in the wrong status → `422` | `409 invalid_state` |
-| Campaign fields `template_ref`, `payload_json` | `template`, `payload` |
-| `organization_id` on every resource | Removed (a token belongs to one organization) |
-| `GET /subscription` → `{"data": null, "subscription_required": true}` | `{"data": null}` |
-| Unvalidated filters were ignored | Unknown filter values are `422` |
-| `POST /contacts` always inserted (a taken phone number was a `500`) | Creates **or updates** the contact matched by `phone_e164` (else `email`), like the app: `201` new, `200` updated; a deleted contact with that number is restored |
-| `custom_fields` accepted any key | Keys must be contact fields defined in Settings; values are cast to the field's type (`422` otherwise) |
-| Dynamic segments created through the API stayed empty | They are filled from `rules` on creation |
-| — | New: `GET /segments/{id}`, `GET /conversations/{id}`, `Idempotency-Key` on creating requests, `X-Request-Id` |

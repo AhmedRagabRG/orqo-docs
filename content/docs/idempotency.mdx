@@ -22,8 +22,6 @@ curl https://app.orqo.site/api/v1/messages \
 | --- | --- |
 | `POST /contacts` | 24 hours |
 | `POST /segments` | 24 hours |
-| `POST /campaigns` | 24 hours |
-| `POST /campaigns/{id}/launch` | 24 hours |
 | `POST /messages` | Permanently, per organization (also accepted as the `client_message_id` body field) |
 
 `GET`, `PATCH` and `DELETE` are naturally safe to repeat and ignore the header.

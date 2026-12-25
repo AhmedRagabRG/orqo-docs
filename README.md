@@ -38,8 +38,7 @@ npm run sync:openapi                                # copies ../orqo-nv/openapi.
 npm run build
 ```
 
-For a breaking change also add a row to the changelog in
-`content/docs/versioning.mdx`. New error codes go in both
+New error codes go in both
 `content/docs/errors.mdx` and `public/errors.json`.
 
 ## Build

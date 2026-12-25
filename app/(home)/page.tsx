@@ -18,7 +18,7 @@ export default function HomePage() {
         <p className="text-sm font-medium text-fd-primary">Developer docs</p>
         <h1 className="text-4xl font-bold tracking-tight">Build on ORQO</h1>
         <p className="max-w-2xl text-lg text-fd-muted-foreground">
-          Sync contacts, send WhatsApp messages, run campaigns and read conversations from your own
+          Sync contacts, send WhatsApp messages and read conversations from your own
           systems with one REST API.
         </p>
         <div className="flex flex-wrap gap-3">
